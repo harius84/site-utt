@@ -1,0 +1,52 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ html_title | escape }}</title>
+<meta name="description" content="{{ html_desc | escape }}">
+{% if seo.keywords.size > 0 %}
+<meta name="keywords" content="{{ seo.keywords | escape }}">
+{% endif %}
+<meta name="robots" content="{{ html_robots | escape }}">
+<meta name="theme-color" content="{{ m.theme_color }}">
+<meta name="format-detection" content="telephone=no">
+<meta name="geo.region" content="RU-MOW">
+<meta name="geo.placename" content="Москва">
+<meta name="geo.position" content="{{ site.data.doctor.lat }};{{ site.data.doctor.lon }}">
+<meta name="ICBM" content="{{ site.data.doctor.lat }}, {{ site.data.doctor.lon }}">
+<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" hreflang="ru" href="{{ canonical }}">
+<link rel="alternate" hreflang="x-default" href="{{ canonical }}">
+{% if m.yandex_verification.size > 0 %}
+<meta name="yandex-verification" content="{{ m.yandex_verification | escape }}">
+{% endif %}
+{% if m.google_site_verification.size > 0 %}
+<meta name="google-site-verification" content="{{ m.google_site_verification | escape }}">
+{% endif %}
+{% if m.bing_verification.size > 0 %}
+<meta name="msvalidate.01" content="{{ m.bing_verification | escape }}">
+{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{ m.locale }}">
+<meta property="og:site_name" content="{{ m.site_name | escape }}">
+<meta property="og:title" content="{{ og_title | escape }}">
+<meta property="og:description" content="{{ og_desc | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ og_image | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.data.doctor.portrait_alt | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ og_title | escape }}">
+<meta name="twitter:description" content="{{ og_desc | escape }}">
+<meta name="twitter:image" content="{{ og_image | absolute_url }}">
+<link rel="icon" href="{{ '/assets/images/icon-32.png' | relative_url }}" sizes="32x32" type="image/png">
+<link rel="icon" href="{{ '/assets/images/icon-192.png' | relative_url }}" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/assets/images/icon-180.png' | relative_url }}">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/literata-cyrillic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/literata-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/manrope-cyrillic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/manrope-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+{% if page.meta_id == "home" %}
+<link rel="preload" as="image" href="{{ site.data.doctor.portrait | relative_url }}" fetchpriority="high">
+{% endif %}
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

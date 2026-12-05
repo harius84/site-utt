@@ -1,0 +1,10 @@
+<section class="related" aria-labelledby="related-title">
+  <h2 id="related-title">Другие направления</h2>
+  <ul class="related__list">
+    {% for s in site.data.services %}
+      {% unless s.id == page.meta_id %}
+        <li><a href="{{ s.url | relative_url }}">{{ s.title }}</a></li>
+      {% endunless %}
+    {% endfor %}
+  </ul>
+</section>

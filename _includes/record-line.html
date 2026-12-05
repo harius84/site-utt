@@ -1,0 +1,2 @@
+{% assign d = site.data.doctor %}
+<p class="record-line">Запись: <a href="tel:{{ d.phone_e164 }}">{{ d.phone_display }}</a>, <a href="https://wa.me/{{ d.whatsapp }}" rel="noopener noreferrer">WhatsApp</a> или <a href="{{ '/kontakty.html' | relative_url }}">страница контактов</a>.</p>

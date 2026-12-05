@@ -1,0 +1,87 @@
+{% assign m = site.data.meta %}
+{% assign seo = m.pages[page.meta_id] %}
+{% if seo == nil %}
+  {% assign seo = m.pages.default %}
+{% endif %}
+{% if seo.full_title and seo.full_title != "" %}
+  {% assign html_title = seo.full_title %}
+{% elsif seo.title and seo.title != "" %}
+  {% assign html_title = seo.title | append: " — " | append: m.title_suffix %}
+{% elsif page.title %}
+  {% assign html_title = page.title | append: " — " | append: m.title_suffix %}
+{% else %}
+  {% assign html_title = m.site_name %}
+{% endif %}
+{% if seo.description and seo.description != "" %}
+  {% assign html_desc = seo.description %}
+{% elsif page.description %}
+  {% assign html_desc = page.description %}
+{% else %}
+  {% assign html_desc = m.default_description %}
+{% endif %}
+{% if seo.og_title and seo.og_title != "" %}
+  {% assign og_title = seo.og_title %}
+{% else %}
+  {% assign og_title = html_title %}
+{% endif %}
+{% if seo.og_description and seo.og_description != "" %}
+  {% assign og_desc = seo.og_description %}
+{% else %}
+  {% assign og_desc = html_desc %}
+{% endif %}
+{% if seo.robots and seo.robots != "" %}
+  {% assign html_robots = seo.robots %}
+{% else %}
+  {% assign html_robots = m.robots %}
+{% endif %}
+{% if seo.og_image and seo.og_image != "" %}
+  {% assign og_image = seo.og_image %}
+{% else %}
+  {% assign og_image = m.default_og_image %}
+{% endif %}
+{% assign canonical = page.url | absolute_url %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  {% include head.html %}
+  {% include schema.html %}
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  {% include header.html %}
+  <main id="content">
+    {% if page.meta_id == "home" %}
+      {{ content }}
+    {% else %}
+      <div class="wrap page">
+        {% include breadcrumbs.html %}
+        <header class="page-head">
+          <h1>{{ page.title }}</h1>
+          {% if page.lead %}
+            <p class="lead">{{ page.lead }}</p>
+          {% endif %}
+        </header>
+        <div class="page-grid{% if page.aside == false %} page-grid--solo{% endif %}">
+          <article class="prose">
+            {{ content }}
+            {% unless page.meta_id == "politika" or page.meta_id == "notfound" %}
+              {% include record-line.html %}
+            {% endunless %}
+          </article>
+          {% if page.aside != false %}
+            {% include aside.html %}
+          {% endif %}
+        </div>
+        {% include faq.html %}
+        {% if page.kind == "service" %}
+          {% include related.html %}
+        {% endif %}
+      </div>
+    {% endif %}
+  </main>
+  {% include footer.html %}
+  {% include dock.html %}
+  {% include analytics.html %}
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% assign d = site.data.doctor %}
+<aside class="aside">
+  <p class="aside__kicker">Запись</p>
+  <p class="aside__name">{{ d.name }}</p>
+  <p class="aside__role">{{ d.roles | join: " · " }}</p>
+  <p class="aside__hours">{{ d.hours }}</p>
+  <div class="aside__actions">
+    <a class="btn btn--primary" href="tel:{{ d.phone_e164 }}">{{ d.phone_display }}</a>
+    <a class="btn btn--wa" href="https://wa.me/{{ d.whatsapp }}" rel="noopener noreferrer">WhatsApp</a>
+  </div>
+  <p class="aside__place">{{ d.clinic }}<br>{{ d.address.street }}<br>м. {{ d.metro }}</p>
+  <a class="aside__more" href="{{ '/kontakty.html' | relative_url }}">Как добраться</a>
+</aside>

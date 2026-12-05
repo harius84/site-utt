@@ -1,0 +1,31 @@
+{% assign d = site.data.doctor %}
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <p class="footer__name">{{ d.name }}</p>
+      <p class="footer__role">{{ d.title_line }}</p>
+    </div>
+    <div>
+      <p class="footer__label">Приём</p>
+      <p>{{ d.clinic }}<br>{{ d.address.full }}<br>м. {{ d.metro }}, {{ d.metro_walk }}</p>
+      <p>{{ d.hours }}</p>
+    </div>
+    <div>
+      <p class="footer__label">Связь</p>
+      <p>
+        <a href="tel:{{ d.phone_e164 }}">{{ d.phone_display }}</a><br>
+        <a href="https://wa.me/{{ d.whatsapp }}" rel="noopener noreferrer">WhatsApp</a><br>
+        <a href="mailto:{{ d.email }}">{{ d.email }}</a>
+      </p>
+    </div>
+    <nav class="footer__nav" aria-label="Нижнее меню">
+      {% for item in site.data.nav %}
+        <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {% endfor %}
+      <a href="{{ '/politika.html' | relative_url }}">Правовая информация</a>
+    </nav>
+  </div>
+  <div class="wrap footer__note">
+    <p>Информация на сайте знакомит с практикой врача и не заменяет очную консультацию. Обследование и лечение назначают только после осмотра. Запись по телефону, WhatsApp или почте не является медицинской услугой до визита.</p>
+  </div>
+</footer>
