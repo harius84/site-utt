@@ -28,6 +28,8 @@ exclude:
   - .gitignore
   - .env
   - .env.example
+  - k8s
+  - proxy
 
 defaults:
   - scope:

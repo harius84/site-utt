@@ -37,7 +37,9 @@ aws_s3() {
 aws_s3 sync _site/ "s3://${S3_BUCKET}/" --delete \
   --cache-control "public, max-age=86400"
 
-aws_s3 sync _site/ "s3://${S3_BUCKET}/" \
+# cp, не sync: сразу после первой синхронизации sync считает html неизменённым
+# и не обновляет Cache-Control.
+aws_s3 cp _site/ "s3://${S3_BUCKET}/" --recursive \
   --exclude "*" --include "*.html" \
   --cache-control "public, max-age=300" \
   --content-type "text/html; charset=utf-8"
