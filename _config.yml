@@ -2,7 +2,7 @@
 # sitemap.xml и директива Host для Яндекса.
 # Когда появится свой домен, замените url одной строкой и пересоберите сайт.
 title: Ютт Александр Владимирович
-url: https://554067b2-site-utt.s3.twcstorage.ru
+url: https://554067b2-site-utt.website.twcstorage.ru
 baseurl: ""
 lang: ru
 timezone: Europe/Moscow
@@ -11,10 +11,9 @@ markdown: kramdown
 kramdown:
   input: GFM
   hard_wrap: false
-# Страницы отдаются как отдельные .html: у ключа бакета нет права
-# включить режим «Веб-сайт», а без него адрес папки (/o-vrache/) не открывается.
-# Прямые файлы открываются и на s3.twcstorage.ru, и на website.twcstorage.ru,
-# когда режим сайта включат в панели бакета.
+# Главная лежит в index.html и открывается корнем сайта.
+# Остальные страницы — отдельные .html: так они открываются и без
+# индексного файла в каждой папке.
 permalink: /:path.html
 
 sass:

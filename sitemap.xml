@@ -8,7 +8,7 @@ sitemap: false
 {%- for item in site.html_pages -%}
 {%- unless item.sitemap == false -%}
 {%- assign loc = item.url -%}
-{%- if loc == "/" -%}{%- assign loc = "/index.html" -%}{%- endif %}
+{%- if loc == "/index.html" -%}{%- assign loc = "/" -%}{%- endif %}
 <url><loc>{{ site.url }}{{ loc }}</loc></url>
 {%- endunless -%}
 {%- endfor %}

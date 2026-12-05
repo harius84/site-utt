@@ -8,7 +8,7 @@
     {
       "@type": "WebSite",
       "@id": {{ site.url | append: "/#website" | jsonify }},
-      "url": {{ site.url | append: "/index.html" | jsonify }},
+      "url": {{ site.url | append: "/" | jsonify }},
       "name": {{ m.site_name | jsonify }},
       "inLanguage": "ru-RU",
       "publisher": { "@id": {{ site.url | append: "/#physician" | jsonify }} }
@@ -22,7 +22,7 @@
       "additionalName": {{ d.patronymic | jsonify }},
       "medicalSpecialty": ["Хирургия", "Онкология", "Колопроктология"],
       "description": {{ html_desc | jsonify }},
-      "url": {{ site.url | append: "/index.html" | jsonify }},
+      "url": {{ site.url | append: "/" | jsonify }},
       "image": {{ portrait_abs | jsonify }},
       "telephone": {{ d.phone_e164 | jsonify }},
       "email": {{ d.email | jsonify }},
@@ -91,7 +91,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Главная",
-          "item": {{ site.url | append: "/index.html" | jsonify }}
+          "item": {{ site.url | append: "/" | jsonify }}
         }{% if page.crumbs %}{% for c in page.crumbs %},
         {
           "@type": "ListItem",
