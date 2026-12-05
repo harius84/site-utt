@@ -1,0 +1,36 @@
+# Канонический адрес сайта. Его же подставляют canonical, Open Graph,
+# sitemap.xml и директива Host для Яндекса.
+# Когда появится свой домен, замените url одной строкой и пересоберите сайт.
+title: Ютт Александр Владимирович
+url: https://554067b2-site-utt.website.twcstorage.ru
+baseurl: ""
+lang: ru
+timezone: Europe/Moscow
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+# Главная лежит в index.html и открывается корнем сайта.
+# Остальные страницы — отдельные .html: так они открываются и без
+# индексного файла в каждой папке.
+permalink: /:path.html
+
+sass:
+  style: compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - bin
+  - vendor
+  - README.md
+  - .gitignore
+  - .env
+  - .env.example
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

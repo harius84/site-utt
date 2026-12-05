@@ -1,0 +1,5 @@
+{% assign d = site.data.doctor %}
+<div class="dock" role="region" aria-label="Быстрая связь">
+  <a class="btn btn--primary" href="tel:{{ d.phone_e164 }}">Позвонить</a>
+  <a class="btn btn--wa" href="https://wa.me/{{ d.whatsapp }}" rel="noopener noreferrer">WhatsApp</a>
+</div>

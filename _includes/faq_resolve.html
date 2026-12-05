@@ -1,0 +1,8 @@
+{%- assign resolved = include.text
+  | replace: "{phone}", site.data.doctor.phone_display
+  | replace: "{email}", site.data.doctor.email
+  | replace: "{address}", site.data.doctor.address.full
+  | replace: "{hours}", site.data.doctor.hours
+  | replace: "{clinic}", site.data.doctor.clinic
+  | replace: "{metro}", site.data.doctor.metro
+-%}{{- resolved -}}

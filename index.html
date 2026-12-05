@@ -1,0 +1,160 @@
+---
+meta_id: home
+title: Главная
+permalink: /
+---
+{% assign d = site.data.doctor %}
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="kicker">Москва · метро {{ d.metro }}</p>
+      <h1 id="hero-title">
+        {{ d.name }}
+        <span class="hero__roles">{{ d.title_line }}</span>
+      </h1>
+      <p class="hero__lead">Консультирую и оперирую взрослых: кожа и мягкие ткани, молочная железа, прямая кишка и анокопчиковая область, грыжи. Приём — в «{{ d.clinic }}» у метро {{ d.metro }}. Если добраться нельзя, выезжаю на дом по Москве и области.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="tel:{{ d.phone_e164 }}">Позвонить</a>
+        <a class="btn btn--wa" href="https://wa.me/{{ d.whatsapp }}" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn btn--ghost" href="#zapis">Записаться</a>
+      </div>
+      <ul class="facts">
+        <li>
+          <strong>2004</strong>
+          <span>диплом Сеченовского университета</span>
+        </li>
+        <li>
+          <strong>три специальности</strong>
+          <span>хирургия, онкология, колопроктология</span>
+        </li>
+        <li>
+          <strong>каждый день</strong>
+          <span>{{ d.hours }}</span>
+        </li>
+      </ul>
+    </div>
+    <figure class="hero__photo">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="{{ d.portrait_small | relative_url }} 480w, {{ d.portrait | relative_url }} 686w"
+          sizes="(min-width: 900px) 38vw, 100vw">
+        <img
+          src="{{ d.portrait_jpg | relative_url }}"
+          width="{{ d.portrait_width }}"
+          height="{{ d.portrait_height }}"
+          alt="{{ d.portrait_alt }}"
+          fetchpriority="high"
+          decoding="async">
+      </picture>
+      <figcaption>{{ d.clinic }} · {{ d.address.street }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="about-title">
+  <div class="wrap">
+    <p class="kicker">О практике</p>
+    <h2 id="about-title">Сначала разобрать задачу, потом решать, как её делать</h2>
+    <blockquote class="quote">
+      <p>{{ d.quote }}</p>
+      <footer>{{ d.name }}</footer>
+    </blockquote>
+    <p class="section__intro" style="margin-top:1.2rem">Хирургической онкологией занимаюсь более 16 лет. Консультации и малые операции веду в «{{ d.clinic }}». Стационарная практика — онкология и колопроктология, в том числе в КБ № 86 ФМБА России.</p>
+    <a class="btn btn--ghost" href="{{ '/o-vrache.html' | relative_url }}">Образование и подход</a>
+  </div>
+</section>
+
+<section class="section" id="uslugi" aria-labelledby="services-title" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Направления</p>
+    <h2 id="services-title">С чем можно обратиться</h2>
+    <p class="section__intro">Ниже то, чем занимаюсь на приёме. Если вашей ситуации нет в списке, всё равно напишите: подскажу, могу ли помочь или к кому лучше пойти.</p>
+    <div class="svc-list">
+      {% assign n = 0 %}
+      {% for s in site.data.services %}
+        {% if s.id != "visit" %}
+          {% assign n = n | plus: 1 %}
+          <a class="svc" href="{{ s.url | relative_url }}">
+            <span class="svc__n">0{{ n }}</span>
+            <span class="svc__title">{{ s.title }}</span>
+            <span class="svc__text">{{ s.summary }}</span>
+            <span class="svc__go">Подробнее</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="steps-title">
+  <div class="wrap">
+    <p class="kicker">Как проходит</p>
+    <h2 id="steps-title">От сообщения до решения</h2>
+    <ol class="steps">
+      <li>
+        <strong>1. Пишете или звоните</strong>
+        Коротко: что беспокоит и удобное время. Телефон и WhatsApp — {{ d.phone_display }}.
+      </li>
+      <li>
+        <strong>2. Смотрим ситуацию</strong>
+        На консультации разбираем жалобы и обследования, которые уже есть. Привозить диски и заключения полезно.
+      </li>
+      <li>
+        <strong>3. Выбираем маршрут</strong>
+        Наблюдение, малая операция в клинике, выезд на дом или направление в стационар — если амбулаторно задачу не закрыть.
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    {% assign visit = site.data.services | where: "id", "visit" | first %}
+    <div class="band">
+      <p class="kicker">На дом</p>
+      <h2>Если приехать в клинику нельзя</h2>
+      <p>{{ visit.summary }}</p>
+      <a class="btn btn--ghost" href="{{ visit.url | relative_url }}">Как вызвать врача</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="obrazovanie" style="padding-top:0" aria-labelledby="edu-title">
+  <div class="wrap">
+    <p class="kicker">Подготовка</p>
+    <h2 id="edu-title">Образование</h2>
+    {% include timeline.html %}
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="kicker">Запись</p>
+    <h2 id="contact-title">Контакты</h2>
+    <div class="contact">
+      <div class="contact__card">
+        <h3>Написать врачу</h3>
+        {% include appointment-form.html %}
+      </div>
+      <div>
+        <div class="contact__card">
+          <h3>{{ d.clinic }}</h3>
+          <p>{{ d.address.full }}</p>
+          <p>Метро «{{ d.metro }}», {{ d.metro_walk }}. {{ d.clinic_note }}.</p>
+          <p>{{ d.hours }}</p>
+          <p><a href="tel:{{ d.phone_e164 }}">{{ d.phone_display }}</a><br><a href="mailto:{{ d.email }}">{{ d.email }}</a></p>
+          <p><a href="{{ d.map_link }}" rel="noopener noreferrer">Открыть в Яндекс Картах</a></p>
+        </div>
+        <div class="map" style="margin-top:0.8rem">
+          <iframe
+            title="Карта: {{ d.clinic }}, {{ d.address.street }}"
+            src="{{ d.map_widget }}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+    {% include faq.html %}
+  </div>
+</section>

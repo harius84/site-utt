@@ -1,0 +1,16 @@
+{% assign faqs = site.data.faq[page.meta_id] %}
+{% if faqs %}
+<section class="faq" id="voprosy" aria-labelledby="faq-title">
+  <p class="kicker">Вопросы</p>
+  <h2 id="faq-title">Коротко перед визитом</h2>
+  <div class="faq__list">
+    {% for item in faqs %}
+      {% capture answer %}{% include faq_resolve.html text=item.a %}{% endcapture %}
+      <details class="faq__item">
+        <summary>{{ item.q }}</summary>
+        <p>{{ answer | strip }}</p>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

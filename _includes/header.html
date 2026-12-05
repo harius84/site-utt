@@ -1,0 +1,32 @@
+{% assign d = site.data.doctor %}
+<div class="topline">
+  <div class="wrap topline__inner">
+    <span>{{ d.address.city }}, {{ d.address.street }} · м. {{ d.metro }}</span>
+    <span>{{ d.hours }}</span>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap header__bar">
+    <a class="logo" href="{{ '/' | relative_url }}">
+      <span class="logo__name">Ютт</span>
+      <span class="logo__role">хирург, онколог, колопроктолог</span>
+    </a>
+    <input class="nav-check" type="checkbox" id="nav-toggle" aria-hidden="true">
+    <label class="nav-toggle" for="nav-toggle">
+      <span class="nav-toggle__lines" aria-hidden="true"></span>
+      <span class="visually-hidden">Меню</span>
+    </label>
+    <nav class="nav" id="nav" aria-label="Разделы сайта">
+      {% for item in site.data.nav %}
+        {% assign current = false %}
+        {% if item.url == page.url %}
+          {% assign current = true %}
+        {% elsif item.url == "/uslugi.html" and page.url contains "/uslugi/" %}
+          {% assign current = true %}
+        {% endif %}
+        <a href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+    <a class="header__phone" href="tel:{{ d.phone_e164 }}">{{ d.phone_display }}</a>
+  </div>
+</header>

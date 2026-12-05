@@ -1,0 +1,18 @@
+{% assign d = site.data.doctor %}
+<form class="appt" id="zapis" action="#zapis" data-whatsapp="{{ d.whatsapp }}" novalidate>
+  <div class="appt__field">
+    <label for="appt-name">Имя</label>
+    <input id="appt-name" name="name" type="text" autocomplete="name" required maxlength="80">
+  </div>
+  <div class="appt__field">
+    <label for="appt-phone">Телефон</label>
+    <input id="appt-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40">
+  </div>
+  <div class="appt__field">
+    <label for="appt-comment">Коротко, с чем обращаетесь</label>
+    <textarea id="appt-comment" name="comment" rows="4" maxlength="500"></textarea>
+  </div>
+  <p class="appt__error" hidden>Укажите имя и телефон — так можно ответить на сообщение.</p>
+  <button class="btn btn--primary" type="submit">Написать в WhatsApp</button>
+  <p class="form-note">Кнопка откроет WhatsApp с готовым текстом. Сайт сообщение не хранит. Можно сразу <a href="https://wa.me/{{ d.whatsapp }}" rel="noopener noreferrer">написать</a> или <a href="tel:{{ d.phone_e164 }}">позвонить</a>.</p>
+</form>

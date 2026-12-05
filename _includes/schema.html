@@ -1,0 +1,129 @@
+{% assign d = site.data.doctor %}
+{% assign faqs = site.data.faq[page.meta_id] %}
+{% assign portrait_abs = d.portrait | absolute_url %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ site.url | append: "/#website" | jsonify }},
+      "url": {{ site.url | append: "/" | jsonify }},
+      "name": {{ m.site_name | jsonify }},
+      "inLanguage": "ru-RU",
+      "publisher": { "@id": {{ site.url | append: "/#physician" | jsonify }} }
+    },
+    {
+      "@type": "Physician",
+      "@id": {{ site.url | append: "/#physician" | jsonify }},
+      "name": {{ d.name | jsonify }},
+      "givenName": {{ d.given_name | jsonify }},
+      "familyName": {{ d.family_name | jsonify }},
+      "additionalName": {{ d.patronymic | jsonify }},
+      "medicalSpecialty": ["Хирургия", "Онкология", "Колопроктология"],
+      "description": {{ html_desc | jsonify }},
+      "url": {{ site.url | append: "/" | jsonify }},
+      "image": {{ portrait_abs | jsonify }},
+      "telephone": {{ d.phone_e164 | jsonify }},
+      "email": {{ d.email | jsonify }},
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ d.address.street | jsonify }},
+        "addressLocality": {{ d.address.city | jsonify }},
+        "postalCode": {{ d.address.postal | jsonify }},
+        "addressCountry": "RU"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": {{ d.lat }},
+        "longitude": {{ d.lon }}
+      },
+      "hasMap": {{ d.map_link | jsonify }},
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": {{ d.hours_opens | jsonify }},
+        "closes": {{ d.hours_closes | jsonify }}
+      },
+      "hospitalAffiliation": {
+        "@type": "MedicalClinic",
+        "name": {{ d.clinic | jsonify }},
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": {{ d.address.street | jsonify }},
+          "addressLocality": {{ d.address.city | jsonify }},
+          "postalCode": {{ d.address.postal | jsonify }},
+          "addressCountry": "RU"
+        }
+      },
+      "areaServed": [{% for area in d.area_served %}{{ area | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      "knowsLanguage": [
+        {% for lang in d.languages %}
+        { "@type": "Language", "name": {{ lang.name | jsonify }}, "alternateName": {{ lang.code | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ],
+      "sameAs": [{% for link in d.same_as %}{{ link | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      "availableService": [
+        {% for s in site.data.services %}
+        { "@type": "MedicalProcedure", "name": {{ s.title | jsonify }}, "provider": { "@id": {{ site.url | append: "/#physician" | jsonify }} } }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    },
+    {
+      "@type": ["WebPage", "MedicalWebPage"],
+      "@id": {{ canonical | jsonify }},
+      "url": {{ canonical | jsonify }},
+      "name": {{ html_title | jsonify }},
+      "description": {{ html_desc | jsonify }},
+      "inLanguage": "ru-RU",
+      "isPartOf": { "@id": {{ site.url | append: "/#website" | jsonify }} },
+      "about": { "@id": {{ site.url | append: "/#physician" | jsonify }} },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": {{ og_image | absolute_url | jsonify }}
+      }
+    }{% if page.meta_id != "home" %},
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ canonical | append: "#breadcrumbs" | jsonify }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": {{ site.url | append: "/" | jsonify }}
+        }{% if page.crumbs %}{% for c in page.crumbs %},
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.index | plus: 1 }},
+          "name": {{ c.title | jsonify }},
+          "item": {{ c.url | absolute_url | jsonify }}
+        }{% endfor %}{% assign crumb_last = page.crumbs.size | plus: 2 %}{% else %}{% assign crumb_last = 2 %}{% endif %},
+        {
+          "@type": "ListItem",
+          "position": {{ crumb_last }},
+          "name": {{ page.title | jsonify }},
+          "item": {{ canonical | jsonify }}
+        }
+      ]
+    }{% endif %}{% if faqs %},
+    {
+      "@type": "FAQPage",
+      "@id": {{ canonical | append: "#faq" | jsonify }},
+      "mainEntity": [
+        {% for item in faqs %}
+        {% capture answer %}{% include faq_resolve.html text=item.a %}{% endcapture %}
+        {
+          "@type": "Question",
+          "name": {{ item.q | jsonify }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ answer | strip | jsonify }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }{% endif %}
+  ]
+}
+</script>

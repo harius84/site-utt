@@ -1,0 +1,91 @@
+# Факты о враче и приёме. Телефон, адрес и часы правятся здесь —
+# шаблоны подставляют их сами. В текстах FAQ те же значения доступны
+# как {phone}, {email}, {address}, {hours}, {clinic}, {metro}.
+
+name: Ютт Александр Владимирович
+given_name: Александр
+family_name: Ютт
+patronymic: Владимирович
+short_name: Ютт
+title_line: хирург, онколог, колопроктолог
+roles:
+  - Хирург
+  - Онколог
+  - Колопроктолог
+
+phone_display: "+7 903 299-67-67"
+phone_e164: "+79032996767"
+whatsapp: "79032996767"
+email: doc@doc-yuttav.ru
+
+hours: "Ежедневно с 8:00 до 22:00"
+hours_opens: "08:00"
+hours_closes: "22:00"
+
+clinic: СитиКлиник
+clinic_note: "Вход со стороны ул. Профсоюзная"
+address:
+  postal: "117647"
+  city: Москва
+  street: "ул. Островитянова, 34к2"
+  full: "117647, Москва, ул. Островитянова, 34к2"
+metro: Коньково
+metro_walk: "около 7 минут пешком, 590 метров"
+home_visit_area: "Москва и Московская область"
+
+lat: 55.6315786
+lon: 37.5241298
+map_widget: "https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B8%D1%82%D1%8F%D0%BD%D0%BE%D0%B2%D0%B0%2C%2034%D0%BA2&z=16"
+map_link: "https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B8%D1%82%D1%8F%D0%BD%D0%BE%D0%B2%D0%B0%2C%2034%D0%BA2"
+
+portrait: /assets/images/portrait.webp
+portrait_small: /assets/images/portrait-480.webp
+portrait_jpg: /assets/images/portrait.jpg
+portrait_width: 686
+portrait_height: 983
+portrait_alt: "Ютт Александр Владимирович, хирург, онколог и колопроктолог"
+
+quote: "В своей работе я придерживаюсь индивидуального подхода к каждому пациенту. Моя задача — решить проблему, с которой вы обратились, так, чтобы вам было удобно, комфортно и полезно, и оправдать человеческое доверие. На мой взгляд, это главное в любой деятельности."
+
+area_served:
+  - Москва
+  - Московская область
+
+languages:
+  - name: Русский
+    level: родной
+    code: ru
+  - name: Английский
+    level: разговорный
+    code: en
+  - name: Испанский
+    level: разговорный
+    code: es
+
+# Страницы, где врач представлен публично. Используются в schema.org sameAs.
+same_as:
+  - https://doc-yuttav.ru/
+  - https://policlinica24.ru/doctors/adults/orthopedics/yutt
+
+education:
+  - years: 1998–2004
+    place: Московская медицинская академия им. И. М. Сеченова
+    detail: Лечебный факультет, специальность «лечебное дело»
+  - years: 2005–2007
+    place: Городская клиническая больница № 24, Москва
+    detail: Клиническая ординатура по колопроктологии
+  - years: 2007–2009
+    place: РОНЦ им. Н. Н. Блохина РАМН
+    detail: Ординатура по онкологии
+  - years: 2009–2010
+    place: МГМСУ им. А. И. Евдокимова
+    detail: Интернатура по хирургии
+  - years: "2016"
+    place: Повышение квалификации
+    detail: Хирургия
+
+work:
+  - place: СитиКлиник, Москва
+    detail: Консультативный приём и малые хирургические операции
+  - place: КБ № 86 ФМБА России
+    detail: Хирург-онколог и колопроктолог

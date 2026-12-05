@@ -1,0 +1,9 @@
+<ol class="timeline">
+  {% for step in site.data.doctor.education %}
+    <li class="timeline__item">
+      <p class="timeline__years">{{ step.years }}</p>
+      <p class="timeline__place">{{ step.place }}</p>
+      <p class="timeline__detail">{{ step.detail }}</p>
+    </li>
+  {% endfor %}
+</ol>
