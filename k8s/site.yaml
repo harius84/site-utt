@@ -1,139 +1,5 @@
-# Прокси доктор-ютт.рф (xn----gtbspbmmda2j.xn--p1ai) на бакет.
-# Официальный образ nginx, конфиг монтируется из ConfigMap: свой образ не нужен.
-# Кэш — emptyDir пода, час для ответов 200/301/302.
-# 403 и прочие 40x хранилища (ключа нет, бакет отвечает 403) отдаются как 404
-# телом /404.html с самого сайта.
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: site-utt
-  labels:
-    app: site-utt
-data:
-  nginx.conf: |
-    worker_processes 1;
-    error_log stderr warn;
-    pid /tmp/nginx/nginx.pid;
-
-    events {
-      worker_connections 1024;
-    }
-
-    http {
-      include /etc/nginx/mime.types;
-      default_type application/octet-stream;
-      sendfile on;
-      server_tokens off;
-      charset utf-8;
-
-      access_log /dev/stdout;
-
-      gzip on;
-      gzip_vary on;
-      gzip_proxied any;
-      gzip_comp_level 5;
-      gzip_min_length 256;
-      gzip_types text/css application/javascript application/json image/svg+xml text/plain application/xml text/javascript;
-
-      client_body_temp_path /tmp/nginx/client_body;
-      proxy_temp_path /tmp/nginx/proxy;
-      fastcgi_temp_path /tmp/nginx/fastcgi;
-      uwsgi_temp_path /tmp/nginx/uwsgi;
-      scgi_temp_path /tmp/nginx/scgi;
-
-      proxy_cache_path /var/cache/nginx/site levels=1:2 keys_zone=site:10m max_size=256m inactive=2h use_temp_path=off;
-
-      # DNS кластера. Если имя другое — заменить только эту строку.
-      resolver kube-dns.kube-system.svc.cluster.local valid=30s ipv6=off;
-
-      server {
-        listen 8080 default_server;
-        server_name доктор-ютт.рф xn----gtbspbmmda2j.xn--p1ai;
-
-        client_max_body_size 50m;
-
-        location = /healthz {
-          access_log off;
-          default_type text/plain;
-          return 200 "ok\n";
-        }
-
-        location / {
-          set $origin_host 554067b2-site-utt.website.twcstorage.ru;
-          proxy_pass https://$origin_host$request_uri;
-
-          proxy_http_version 1.1;
-          proxy_set_header Host $origin_host;
-          proxy_set_header Connection "";
-          # В кэш кладём несжатое тело, клиенту жмём сами.
-          proxy_set_header Accept-Encoding "";
-          proxy_ssl_server_name on;
-          proxy_ssl_name $origin_host;
-          proxy_ssl_verify on;
-          proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
-          proxy_connect_timeout 10s;
-          proxy_read_timeout 120s;
-          proxy_send_timeout 120s;
-
-          # Без буфера proxy_cache ответ не сохраняет.
-          proxy_buffering on;
-          proxy_cache site;
-          proxy_cache_key "$request_method$origin_host$request_uri";
-          proxy_cache_valid 200 301 302 1h;
-          proxy_cache_lock on;
-          proxy_cache_lock_timeout 5s;
-          proxy_cache_revalidate on;
-          proxy_cache_background_update on;
-          proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
-          proxy_ignore_headers Cache-Control Expires Set-Cookie Vary;
-
-          # Технический хост бакета помечает все ответы noindex. На своём домене заголовок не нужен.
-          proxy_hide_header X-Robots-Tag;
-          proxy_redirect https://554067b2-site-utt.website.twcstorage.ru/ /;
-
-          add_header X-Cache-Status $upstream_cache_status always;
-
-          proxy_intercept_errors on;
-          error_page 400 401 403 404 405 410 414 =404 @not_found;
-        }
-
-        location @not_found {
-          internal;
-          set $origin_host 554067b2-site-utt.website.twcstorage.ru;
-          proxy_pass https://$origin_host/404.html;
-
-          proxy_http_version 1.1;
-          proxy_set_header Host $origin_host;
-          proxy_set_header Connection "";
-          proxy_set_header Accept-Encoding "";
-          proxy_ssl_server_name on;
-          proxy_ssl_name $origin_host;
-          proxy_ssl_verify on;
-          proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
-          proxy_connect_timeout 10s;
-          proxy_read_timeout 30s;
-
-          proxy_buffering on;
-          proxy_cache site;
-          proxy_cache_key "404-page";
-          proxy_cache_valid 200 1h;
-          proxy_ignore_headers Cache-Control Expires Set-Cookie Vary;
-          proxy_hide_header X-Robots-Tag;
-          proxy_intercept_errors on;
-          error_page 400 403 404 500 502 503 504 =404 @plain_404;
-
-          add_header X-Cache-Status $upstream_cache_status always;
-        }
-
-        location @plain_404 {
-          internal;
-          default_type text/html;
-          add_header Cache-Control "no-store" always;
-          return 404 '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Страница не найдена</title></head><body><p>Страница не найдена. <a href="/">На главную</a></p></body></html>';
-        }
-      }
-    }
----
+# Прокси доктор-ютт.рф на бакет. Образ собирается из proxy/.
+# Ingress только принимает домен. Кэш и страница 404 живут в образе.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -151,24 +17,10 @@ spec:
         app: site-utt
     spec:
       automountServiceAccountToken: false
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 101
-        runAsGroup: 101
-        fsGroup: 101
-        seccompProfile:
-          type: RuntimeDefault
       containers:
-        - name: nginx
-          image: nginx:1.30.8-alpine
-          imagePullPolicy: IfNotPresent
-          command: ["/bin/sh", "-c"]
-          args:
-            - |
-              mkdir -p /var/cache/nginx/site \
-                /tmp/nginx/client_body /tmp/nginx/proxy \
-                /tmp/nginx/fastcgi /tmp/nginx/uwsgi /tmp/nginx/scgi
-              exec nginx -g 'daemon off;'
+        - name: proxy
+          image: ghcr.io/harius84/site-utt-proxy:latest
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 8080
@@ -176,44 +28,16 @@ spec:
             httpGet:
               path: /healthz
               port: http
-            initialDelaySeconds: 2
-            periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /healthz
               port: http
-            initialDelaySeconds: 5
-            periodSeconds: 20
           resources:
             requests:
               cpu: 20m
               memory: 32Mi
             limits:
               memory: 128Mi
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities:
-              drop: ["ALL"]
-          volumeMounts:
-            - name: config
-              mountPath: /etc/nginx/nginx.conf
-              subPath: nginx.conf
-              readOnly: true
-            - name: cache
-              mountPath: /var/cache/nginx
-            - name: tmp
-              mountPath: /tmp
-      volumes:
-        - name: config
-          configMap:
-            name: site-utt
-        - name: cache
-          emptyDir:
-            sizeLimit: 512Mi
-        - name: tmp
-          emptyDir:
-            sizeLimit: 64Mi
 ---
 apiVersion: v1
 kind: Service
