@@ -26,8 +26,8 @@ yandex_verification: ""
 google_site_verification: ""
 bing_verification: ""
 
-# Только цифры счётчика, без кавычек и без тега script. Пример: 12345678
-yandex_metrika: ""
+# Только цифры счётчика, без тега script. Пример: 12345678
+yandex_metrika: 114900872
 # Идентификатор GA4 целиком. Пример: G-XXXXXXXX
 google_analytics: ""
 
